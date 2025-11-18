@@ -13,6 +13,8 @@ import ReelDetailPage from "@/pages/ReelDetailPage"
 import EditReelPage from "@/pages/EditReelPage"
 import UploadReelPage from "@/pages/UploadReelPage"
 import CourseBuilderPage from "@/pages/CourseBuilderPage"
+import CheckoutPage from "@/pages/CheckoutPage"
+import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage"
 import NotFoundPage from "@/pages/NotFoundPage"
 
 // Layout
@@ -117,6 +119,22 @@ function App() {
                 <DashboardLayout>
                   <CourseBuilderPage />
                 </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <CheckoutPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout/success"
+            element={
+              <ProtectedRoute>
+                <CheckoutSuccessPage />
               </ProtectedRoute>
             }
           />

@@ -1,3 +1,6 @@
+// Checkout API types
+import type { Plan, PromoCodeValidation, CheckoutRequest, CheckoutResponse, PaymentMethod } from '@/types';
+
 // Simple fetch wrapper with error handling
 async function apiRequest<T>(
   endpoint: string,
@@ -56,4 +59,14 @@ export const api = {
     }),
   delete: (endpoint: string) => 
     apiRequest(endpoint, { method: 'DELETE' }),
+};
+
+// Checkout API functions
+export const checkoutApi = {
+  getPlans: () => api.get<Plan[]>('/plans'),
+  validatePromoCode: (code: string) => 
+    api.post<PromoCodeValidation>('/promo-codes/validate', { code }),
+  getPaymentMethods: () => api.get<PaymentMethod[]>('/payment-methods'),
+  processCheckout: (data: CheckoutRequest) => 
+    api.post<CheckoutResponse>('/checkout', data),
 };

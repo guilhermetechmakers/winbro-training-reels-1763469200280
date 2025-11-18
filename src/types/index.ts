@@ -157,3 +157,94 @@ export interface ReprocessJob {
   completed_at?: string;
   error_message?: string;
 }
+
+export interface Plan {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  currency: string;
+  interval: 'month' | 'year';
+  features: string[];
+  max_users?: number;
+  max_reels?: number;
+  max_storage_gb?: number;
+  is_popular?: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PromoCode {
+  id: string;
+  code: string;
+  discount_type: 'percentage' | 'fixed';
+  discount_value: number;
+  expiration_date?: string;
+  usage_limit?: number;
+  usage_count: number;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface PromoCodeValidation {
+  valid: boolean;
+  code?: string;
+  discount_type?: 'percentage' | 'fixed';
+  discount_value?: number;
+  message?: string;
+}
+
+export interface BillingDetails {
+  company_name: string;
+  billing_address_line1: string;
+  billing_address_line2?: string;
+  city: string;
+  state: string;
+  postal_code: string;
+  country: string;
+  tax_id?: string;
+}
+
+export interface PaymentMethod {
+  id: string;
+  type: 'card';
+  card_last4: string;
+  card_brand: string;
+  expiry_month: number;
+  expiry_year: number;
+  is_default: boolean;
+}
+
+export interface CheckoutRequest {
+  plan_id: string;
+  billing_details: BillingDetails;
+  payment_method_id?: string;
+  promo_code?: string;
+  terms_accepted: boolean;
+}
+
+export interface CheckoutResponse {
+  transaction_id: string;
+  subscription_id: string;
+  invoice_id: string;
+  amount: number;
+  currency: string;
+  status: 'succeeded' | 'pending' | 'failed';
+  message?: string;
+}
+
+export interface Transaction {
+  id: string;
+  user_id: string;
+  subscription_id?: string;
+  plan_id: string;
+  plan_name: string;
+  amount: number;
+  currency: string;
+  discount_amount?: number;
+  promo_code?: string;
+  status: 'succeeded' | 'pending' | 'failed' | 'refunded';
+  payment_method: string;
+  invoice_url?: string;
+  created_at: string;
+}
