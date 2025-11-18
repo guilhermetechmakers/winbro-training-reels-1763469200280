@@ -124,3 +124,36 @@ export interface Invoice {
   pdf_url?: string;
   created_at: string;
 }
+
+export interface ReelVersion {
+  id: string;
+  reel_id: string;
+  version_number: number;
+  change_description: string;
+  created_by: string;
+  created_at: string;
+  metadata_snapshot: Partial<Reel>;
+}
+
+export interface MetadataChangeHistory {
+  id: string;
+  reel_id: string;
+  field_name: string;
+  old_value: string;
+  new_value: string;
+  changed_by: string;
+  changed_at: string;
+}
+
+export interface ReprocessJob {
+  id: string;
+  reel_id: string;
+  status: 'pending' | 'processing' | 'completed' | 'failed';
+  quality_settings: {
+    resolution: string;
+    bitrate: string;
+  };
+  started_at?: string;
+  completed_at?: string;
+  error_message?: string;
+}

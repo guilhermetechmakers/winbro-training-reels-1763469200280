@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import { ArrowLeft, Play, Download, Share2, Heart, Plus } from "lucide-react"
+import { ArrowLeft, Play, Download, Share2, Heart, Plus, Edit } from "lucide-react"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "@/lib/api"
 import type { Reel } from "@/types"
@@ -163,6 +163,12 @@ export default function ReelDetailPage() {
               <CardTitle>Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
+              <Button className="w-full" variant="outline" asChild>
+                <Link to={`/reels/${id}/edit`}>
+                  <Edit className="mr-2 h-4 w-4" />
+                  Edit Reel
+                </Link>
+              </Button>
               <Button className="w-full" variant="outline">
                 <Plus className="mr-2 h-4 w-4" />
                 Add to Course

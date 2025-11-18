@@ -10,6 +10,7 @@ import SignupPage from "@/pages/SignupPage"
 import DashboardPage from "@/pages/DashboardPage"
 import LibraryPage from "@/pages/LibraryPage"
 import ReelDetailPage from "@/pages/ReelDetailPage"
+import EditReelPage from "@/pages/EditReelPage"
 import UploadReelPage from "@/pages/UploadReelPage"
 import CourseBuilderPage from "@/pages/CourseBuilderPage"
 import NotFoundPage from "@/pages/NotFoundPage"
@@ -85,6 +86,16 @@ function App() {
               <ProtectedRoute>
                 <DashboardLayout>
                   <ReelDetailPage />
+                </DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reels/:id/edit"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout>
+                  <EditReelPage />
                 </DashboardLayout>
               </ProtectedRoute>
             }
